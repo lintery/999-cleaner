@@ -51,9 +51,15 @@ jobs:
       - name: Package Firefox extension
         run: pnpm zip:firefox
 
+      - name: Prepare CI artifacts
+        run: |
+          rm -rf artifacts
+          mkdir -p artifacts
+          cp .output/999-cleaner-*.zip artifacts/
+
       - name: Upload Firefox packages
         uses: actions/upload-artifact@v7
         with:
           name: firefox-packages
-          path: .output/*.zip
+          path: artifacts/*.zip
           if-no-files-found: error
