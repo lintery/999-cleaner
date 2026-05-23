@@ -31,6 +31,17 @@ This project is unofficial and is not affiliated with `999.md`.
 The extension only requests access to `https://999.md/*`,
 `https://www.999.md/*`, and Firefox local extension storage.
 
+## Installation
+
+The best installation path for non-technical users is Mozilla Add-ons, because
+Firefox expects permanently installed extensions to be signed. Until the first
+AMO submission is ready, GitHub Releases provide packaged builds for inspection
+and temporary testing.
+
+GitHub Release assets include the Firefox package, a source archive, and SHA-256
+checksums. They avoid cloning the repository, but they are not a replacement for
+a signed AMO listing for everyday users.
+
 ## Installation From Source
 
 Requirements:
@@ -123,6 +134,10 @@ markup can change.
 - Optional duplicate detection for reposted ads.
 - More filter-mismatch rules once real-world cases are validated.
 - Keyboard shortcuts for detail-page hide and last-hidden restore.
+
+## Releases
+
+Maintainer release steps live in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## License
 
