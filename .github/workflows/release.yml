@@ -35,14 +35,24 @@ jobs:
       - name: Run quality gate
         run: pnpm quality
 
-      - name: Package Firefox extension
-        run: pnpm zip:firefox
+      - name: Package browser extensions
+        run: pnpm zip:all
 
       - name: Prepare release assets
         run: |
           firefox_zip="$(find .output -maxdepth 1 -name '*-firefox.zip' -print -quit)"
           if [ -z "$firefox_zip" ]; then
             echo "Firefox package was not produced" >&2
+            exit 1
+          fi
+          chrome_zip="$(find .output -maxdepth 1 -name '*-chrome.zip' -print -quit)"
+          if [ -z "$chrome_zip" ]; then
+            echo "Chrome package was not produced" >&2
+            exit 1
+          fi
+          edge_zip="$(find .output -maxdepth 1 -name '*-edge.zip' -print -quit)"
+          if [ -z "$edge_zip" ]; then
+            echo "Edge package was not produced" >&2
             exit 1
           fi
 
