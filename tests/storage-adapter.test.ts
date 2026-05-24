@@ -1,11 +1,48 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createHiddenAdsStorage,
+  hiddenAdsStorage,
   LEGACY_STORAGE_KEY,
   STORAGE_KEY,
 } from '../src/storage/storage-adapter';
 
+const runtimeStorage = vi.hoisted(() => {
+  const data: Record<string, unknown> = {};
+  const area = {
+    async get(key: string) {
+      return { [key]: data[key] };
+    },
+    async set(items: Record<string, unknown>) {
+      Object.assign(data, items);
+    },
+    async remove(key: string) {
+      delete data[key];
+    },
+  };
+
+  return {
+    area,
+    reset() {
+      for (const key of Object.keys(data)) {
+        delete data[key];
+      }
+    },
+  };
+});
+
+vi.mock('wxt/browser', () => ({
+  browser: {
+    storage: {
+      local: runtimeStorage.area,
+    },
+  },
+}));
+
 describe('hidden ads storage adapter', () => {
+  beforeEach(() => {
+    runtimeStorage.reset();
+  });
+
   it('loads an empty state when storage has no value', async () => {
     const storage = createHiddenAdsStorage(createMemoryStorage());
 
@@ -78,6 +115,24 @@ describe('hidden ads storage adapter', () => {
 
     await storage.clear();
     expect(await storage.load()).toEqual({});
+  });
+
+  it('uses WXT browser storage for the runtime adapter', async () => {
+    await hiddenAdsStorage.hide({
+      id: '101733641',
+      title: 'Apartment',
+      hiddenAt: '2026-05-23T10:00:00.000Z',
+    });
+
+    await expect(runtimeStorage.area.get(STORAGE_KEY)).resolves.toEqual({
+      [STORAGE_KEY]: {
+        '101733641': {
+          id: '101733641',
+          title: 'Apartment',
+          hiddenAt: '2026-05-23T10:00:00.000Z',
+        },
+      },
+    });
   });
 });
 

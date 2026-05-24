@@ -1,3 +1,5 @@
+import { browser } from 'wxt/browser';
+
 import {
   clearHiddenAdsState,
   type HiddenAd,

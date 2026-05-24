@@ -8,7 +8,7 @@
 - [ ] `pnpm format:check`
 - [ ] `pnpm test`
 - [ ] `pnpm typecheck`
-- [ ] `pnpm build:firefox`
+- [ ] `pnpm release:check`
 
 ## Privacy Check
 

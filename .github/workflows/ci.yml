@@ -45,11 +45,11 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Build Firefox extension
-        run: pnpm build:firefox
+      - name: Build browser extensions
+        run: pnpm build:all
 
-      - name: Package Firefox extension
-        run: pnpm zip:firefox
+      - name: Package browser extensions
+        run: pnpm zip:all
 
       - name: Prepare CI artifacts
         run: |
@@ -57,9 +57,9 @@ jobs:
           mkdir -p artifacts
           cp .output/999-cleaner-*.zip artifacts/
 
-      - name: Upload Firefox packages
+      - name: Upload browser packages
         uses: actions/upload-artifact@v7
         with:
-          name: firefox-packages
+          name: browser-packages
           path: artifacts/*.zip
           if-no-files-found: error
