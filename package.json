@@ -31,7 +31,7 @@
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.15",
+    "@biomejs/biome": "2.5.3",
     "@types/node": "25.9.1",
     "jsdom": "29.1.1",
     "typescript": "6.0.3",
